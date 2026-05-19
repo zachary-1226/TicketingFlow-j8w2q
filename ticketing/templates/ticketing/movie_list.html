@@ -1,0 +1,37 @@
+{% extends "ticketing/base_page.html" %}
+
+{% block page_title %}
+    لیست 电影 ها
+{% endblock %}
+
+
+{% block page_content %}
+        {% if movie_list %}
+        <table class="table table-bordered">
+        <thead class="thead-light">
+            <tr>
+                <th scope="col">
+                    电影 های در حال اکران:
+                </th>
+                <th scope="col">
+                    导演:
+                </th>
+            </tr>
+        </thead>
+            {% for movie in movie_list %}
+                <tr>
+                    <td>
+                        <a class="btn btn-outline-primary btn-block" href="{% url "ticketing:movie_details" movie_id=movie.id%}">{{ movie }}</a>
+                    </td>
+                    <td>
+                        {{ movie.director }}
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p style="color: red">
+        电影ی موجود نیست
+        </p>
+    {% endif %}
+{% endblock %}
